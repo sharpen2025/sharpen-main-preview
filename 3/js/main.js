@@ -26,6 +26,17 @@
     });
   }
 
+  /* 시안 전환 버튼: 휴대폰에서는 접혀 있다가 누르면 펼쳐짐 */
+  var pill = document.querySelector('.pill');
+  var narrow = function () { return window.matchMedia && matchMedia('(max-width:720px)').matches; };
+  if (pill) {
+    pill.addEventListener('click', function (e) {
+      if (!narrow() || pill.classList.contains('open')) return;
+      e.preventDefault(); pill.classList.add('open');
+    });
+    document.addEventListener('click', function (e) { if (!pill.contains(e.target)) pill.classList.remove('open'); });
+  }
+
   /* 등장 */
   var rv = [].slice.call(document.querySelectorAll('.rv'));
   if ('IntersectionObserver' in window && !reduced) {
@@ -70,6 +81,7 @@
       hd.classList.toggle('solid', sy > 40);
       if (sy > vh * 0.6 && sy > lastY + 4) hd.classList.add('hide'); else if (sy < lastY - 4 || sy < vh * 0.6) hd.classList.remove('hide');
     }
+    if (pill) { if (sy > vh * 0.5 && sy > lastY + 4) { pill.classList.add('away'); pill.classList.remove('open'); } else if (sy < lastY - 4 || sy < vh * 0.5) pill.classList.remove('away'); }
     lastY = sy;
     if (reduced) return;
     /* 소개: 스크롤만큼 낱말이 밝아짐 */

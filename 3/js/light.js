@@ -17,6 +17,7 @@
   if (lowCpu && tier === 1) tier = 0;
   var SCALE = [0.34, 0.45, 0.6];
   var OCT = [3, 3, 4];
+  var FILK = tier === 2 ? 1 : 0.35;                // 휴대폰은 캔버스 해상도가 낮아 결이 굵은 고리로 보이므로 줄인다
 
   var VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   function FS(oct) {
@@ -25,7 +26,7 @@
       '#define OCT ' + oct,
       'uniform vec2 uRes;uniform float uT;uniform vec2 uM;uniform float uMF;',
       'uniform vec3 uC1;uniform vec3 uC2;uniform vec3 uC3;uniform vec2 uCen;',
-      'uniform float uSize;uniform float uBeam;uniform float uFill;uniform float uGain;uniform float uShift;uniform float uFil;uniform float uEdge;',
+      'uniform float uSize;uniform float uBeam;uniform float uFill;uniform float uGain;uniform float uShift;uniform float uFil;uniform float uEdge;uniform float uZ;',
       'const vec3 BG=vec3(.027,.02,.024);',
       'float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
       'float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*f*(f*(f*6.-15.)+10.);',
@@ -36,7 +37,7 @@
       ' vec2 p=(gl_FragCoord.xy-.5*uRes)/uRes.y;',
       ' vec2 d=p-uM;float md=dot(d,d);',
       ' float pull=exp(-md*2.4)*uMF;',
-      ' vec2 pp=p-d*pull*.42;',                                   // 커서 쪽으로 빛의 결이 모임
+      ' vec2 pp=(p-d*pull*.42)*uZ;',                                   // 커서 쪽으로 빛의 결이 모임
       ' float t=uT;',
       ' vec2 q=vec2(fbm(pp*1.15+vec2(0.,t*.07)+uShift),fbm(pp*1.15+vec2(5.2,1.3)-t*.055+uShift));',
       ' vec2 r=vec2(fbm(pp*.9+2.6*q+vec2(1.7,9.2)+t*.04),fbm(pp*.9+2.6*q+vec2(8.3,2.8)-t*.035));',
@@ -56,8 +57,8 @@
       ' float glow=exp(-md*5.5)*uMF;',
       ' float body=.1+2.05*f*f;',
       ' float L=mask*body*uGain+glow*(.2+.7*f)*.5;',
-      ' float fil=sin((f*3.2+q.y*2.3+r.x*1.4)*6.2831853);',          // 비단 같은 빛의 결
-      ' fil=pow(1.-abs(fil),5.)*(.35+.65*f);',
+      ' float fil=sin((f*1.7+q.y*1.3+r.x*.8)*6.2831853);',            // 비단 같은 빛의 결 (선 수를 줄이고 넓게: 등고선처럼 보이지 않게)
+      ' fil=pow(1.-abs(fil),2.6)*(.35+.65*f);',
       ' fil*=uFil;',                                               // 빛의 결 세기 (기본 1)
       ' L+=fil*(mask+glow*.6)*.15*uGain;',
       ' vec3 col=mix(BG,uC1,smoothstep(0.,.3,L));',
@@ -86,7 +87,7 @@
     var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     var loc = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    ['uRes', 'uT', 'uM', 'uMF', 'uC1', 'uC2', 'uC3', 'uCen', 'uSize', 'uBeam', 'uFill', 'uGain', 'uShift', 'uFil', 'uEdge'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+    ['uRes', 'uT', 'uM', 'uMF', 'uC1', 'uC2', 'uC3', 'uCen', 'uSize', 'uBeam', 'uFill', 'uGain', 'uShift', 'uFil', 'uEdge', 'uZ'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
   }
   try { build(); } catch (e) { root.classList.add('no-gl'); return; }
 
@@ -95,19 +96,19 @@
   function S(c1, c2, c3, cx, cy, size, beam, fill, gain, shift, fil, edge) { return hex(c1).concat(hex(c2), hex(c3), [cx, cy, size, beam, fill, gain, shift, fil === undefined ? 1 : fil, edge || 0]); }
   var portrait = function () { return window.innerWidth < window.innerHeight; };
   var SC = {
-    hero:    S('#3a0907', '#b6261b', '#ff8a5c', 0, -0.04, 1.0, 0, 0, 1.0, 0),
-    intro:   S('#2a0705', '#b6261b', '#ff7d52', 0, 0, 1.0, 1, 0, 1.55, 0.5),
-    bridge:  S('#22060a', '#8a1c14', '#e8553a', 0, 0.62, 0.8, 0, 0, 0.8, 0.9),
-    svc1:    S('#2b2021', '#cbbdb8', '#ffffff', 0.56, 0.02, 0.86, 0, 0, 0.92, 1.4),   // 흰빛
-    svc2:    S('#4a0b08', '#d12c1e', '#ff6a45', -0.56, -0.06, 0.9, 0, 0, 1.08, 2.0),  // 빨강
-    svc3:    S('#2a0605', '#8a1a11', '#d8402c', 0.0, -0.46, 1.15, 0, 0, 1.55, 2.6),     // 어두운 붉은빛
-    work:    S('#1a0504', '#5a110c', '#b6261b', 0, -0.7, 0.9, 0, 0, 1.1, 3.1),
-    clients: S('#120303', '#3c0a07', '#8a1a11', 0, 0.62, 0.85, 0, 0, 1.0, 3.6),
-    cta:     S('#7d160f', '#b6261b', '#dd3b2a', 0, 0, 1.0, 0, 1, 1.0, 4.2)
+    hero:    S('#3a0907', '#b6261b', '#ff8a5c', 0, -0.04, 1.0, 0, 0, 1.0, 0, 0.5),
+    intro:   S('#2a0705', '#b6261b', '#ff7d52', 0, 0, 1.0, 1, 0, 1.55, 0.5, 0.4),
+    bridge:  S('#22060a', '#8a1c14', '#e8553a', 0, 0.5, 0.95, 0, 0, 1.1, 0.9, 0.4),
+    svc1:    S('#2b2021', '#cbbdb8', '#ffffff', 0.56, 0.02, 0.86, 0, 0, 0.92, 1.4, 0.3),   // 흰빛
+    svc2:    S('#4a0b08', '#d12c1e', '#ff6a45', -0.56, -0.06, 0.9, 0, 0, 1.08, 2.0, 0.5),  // 빨강
+    svc3:    S('#2a0605', '#8a1a11', '#d8402c', 0.0, -0.46, 1.15, 0, 0, 1.55, 2.6, 0.45),     // 어두운 붉은빛
+    work:    S('#1a0504', '#5a110c', '#b6261b', 0, -0.7, 0.9, 0, 0, 1.1, 3.1, 0.3),
+    clients: S('#120303', '#3c0a07', '#8a1a11', 0, 0.62, 0.85, 0, 0, 1.0, 3.6, 0.3),
+    cta:     S('#7d160f', '#b6261b', '#dd3b2a', 0, 0, 1.0, 0, 1, 1.0, 4.2, 0.35)
   };
   /* 세로 화면에서는 글자가 아래에 놓이므로 빛을 위쪽으로 올린다 */
   var SCP = {
-    svc1: [9, 0.5, 10, 0.3, 11, 0.62], svc2: [9, -0.5, 10, 0.3, 11, 0.66], svc3: [9, 0.2, 10, 0.26, 11, 0.7],
+    svc1: [9, 0.5, 10, 0.3, 11, 0.7, 14, 1.3], svc2: [9, -0.5, 10, 0.3, 11, 0.66], svc3: [9, 0.2, 10, 0.26, 11, 0.7],
     hero: [10, 0.02, 11, 1.0, 14, 1.15]
   };
   /* 서브페이지는 자기 장면을 window.LIGHT_SCENES / LIGHT_PORTRAIT 로 넘긴다 (없으면 위 메인 장면 그대로) */
@@ -185,7 +186,7 @@
     gl.uniform2f(U.uRes, W, H); gl.uniform1f(U.uT, T); gl.uniform2f(U.uM, mx, my); gl.uniform1f(U.uMF, mf * (1 - cur[13] * 0.5));
     gl.uniform3f(U.uC1, cur[0], cur[1], cur[2]); gl.uniform3f(U.uC2, cur[3], cur[4], cur[5]); gl.uniform3f(U.uC3, cur[6], cur[7], cur[8]);
     gl.uniform2f(U.uCen, cur[9], cur[10]); gl.uniform1f(U.uSize, cur[11]); gl.uniform1f(U.uBeam, cur[12]);
-    gl.uniform1f(U.uFill, cur[13]); gl.uniform1f(U.uGain, cur[14]); gl.uniform1f(U.uShift, cur[15]); gl.uniform1f(U.uFil, cur[16]); gl.uniform1f(U.uEdge, cur[17]);
+    gl.uniform1f(U.uFill, cur[13]); gl.uniform1f(U.uGain, cur[14]); gl.uniform1f(U.uShift, cur[15]); gl.uniform1f(U.uFil, cur[16] * FILK); gl.uniform1f(U.uZ, W < H ? 0.66 : 1);   // 세로 화면은 무늬를 키워 잔선 대신 큰 빛 덩어리로 gl.uniform1f(U.uEdge, cur[17]);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     if (!wrap.classList.contains('on')) wrap.classList.add('on');
 
