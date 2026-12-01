@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>병원마케팅, 샤픈 SHARPEN 메인 시안 3 서브페이지</title>
+<meta name="description" content="환자가 찾는 곳에 우리 병원이 먼저. 마케팅(통합), 블로그 & 유튜브 운영, 마케팅자립 직원교육, 광고집행, 홈페이지 제작." />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#070506" />
+<script>
+(function(){var d=document.documentElement;d.classList.add('js');
+if((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||/[?&]static/.test(location.search))d.classList.add('reduced','no-gl');})();
+/* 이 페이지의 빛 장면: 색 3개, 중심 x·y, 크기, 빛줄기, 채움, 밝기, 흐름 위치, 결 세기, 가장자리 빛 */
+window.LIGHT_SCENES={
+  hero:     ['#3a0907','#b6261b','#ff9a70', 0.56,-0.16,1.04, 0,0,    1.22,0.3, 0.10,0.24],
+  glance:   ['#3a0a08','#b6261b','#ff7a52', 0.00, 0.70,0.80, 0,0,    1.15,1.0, 0.00,1.00],
+  s1:       ['#3a0a08','#c22a1c','#ff7a52',-0.80,-0.06,0.90, 0,0,    1.25,1.6, 0.08,0.50],
+  principle:['#3a0d09','#c9412f','#ffd9c8', 0.00, 0.00,1.00, 1,0,    1.50,2.2, 0.06,0.00],
+  s2:       ['#3a1512','#c96a5c','#ffd8c8', 0.74, 0.08,0.84, 0,0,    1.18,2.8, 0.06,0.35],
+  s3:       ['#2a0605','#8a1a11','#e04a30',-0.76,-0.38,0.95, 0,0,    1.40,3.3, 0.08,0.50],
+  s4:       ['#3a0907','#b6261b','#ff8a5c', 0.00,-0.78,0.62, 0,0,    1.20,3.9, 0.08,1.00],
+  s5:       ['#3a0907','#c22a1c','#ff9468', 0.82, 0.02,0.86, 0,0,    1.20,4.4, 0.08,0.40],
+  clients:  ['#220605','#7a1710','#d8402c', 0.00,-0.68,1.00, 0,0,    1.25,5.0, 0.08,0.60],
+  faq:      ['#2a0706','#8a1c14','#e04a30', 0.00, 0.72,0.70, 0,0,    1.30,5.5, 0.00,1.00],
+  cta:      ['#5a0f0a','#b6261b','#ff8a5c', 0.00,-0.52,1.30, 0,0.70, 1.05,6.0, 0.10,0.00]
+};
+/* 세로 화면: 빛을 구역 위아래로 보내고 가장자리 빛을 키운다 (9=x, 10=y, 11=크기, 14=밝기, 17=가장자리) */
+window.LIGHT_PORTRAIT={
+  hero:[9,0.5,10,0.06,11,0.8,14,1.25,17,0.3],
+  glance:[10,0.4,11,0.5,14,1.5,17,0.9],
+  s1:[9,-0.6,10,0.3,11,0.56,14,1.55,17,0.7], s2:[9,0.6,10,0.3,11,0.56,14,1.5,17,0.6],
+  s3:[9,-0.5,10,-0.34,11,0.6,14,1.6,17,0.7], s4:[10,-0.4,11,0.5,14,1.5,17,1.0], s5:[9,0.6,10,0.3,11,0.56,14,1.5,17,0.7],
+  clients:[10,-0.38,11,0.6,14,1.5,17,0.8], faq:[10,0.4,11,0.5,14,1.6,17,1.0]
+};
+</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/sub.css" />
+</head>
+<body class="sub">
+<a class="skip" href="#main">본문 바로가기</a>
+
+<div class="light" aria-hidden="true">
+  <div class="light__still"></div>
+  <canvas id="light"></canvas>
+  <div class="light__grain"></div>
+</div>
+
+<header class="hd" id="hd">
+  <a class="hd__brand" href="index.html" aria-label="SHARPEN 메인으로"><span class="mark"><img src="assets/logo.png" alt="SHARPEN 로고" width="165" height="187" /></span><span>SHARPEN</span></a>
+  <nav class="hd__nav" aria-label="주 메뉴">
+    <a href="https://sharpen.co.kr/why.html">왜 샤픈인가</a>
+    <a href="hospital.html" aria-current="page">병원마케팅</a>
+    <a href="https://sharpen.co.kr/smallbiz.html">소상공인</a>
+    <a href="https://sharpen.co.kr/business.html">법인 · 제조 · 기업</a>
+    <a href="https://sharpen.co.kr/projects.html">포트폴리오</a>
+    <a href="https://sharpen.co.kr/insights.html">인사이트</a>
+  </nav>
+  <a class="hd__cta" href="https://sharpen.co.kr/diagnosis.html">상담신청</a>
+  <button class="hd__menu" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
+</header>
+<div class="mnav" id="mnav" hidden>
+  <a href="index.html">메인으로</a>
+  <a href="https://sharpen.co.kr/why.html">왜 샤픈인가</a>
+  <a href="hospital.html" aria-current="page">병원마케팅</a>
+  <a href="https://sharpen.co.kr/smallbiz.html">소상공인</a>
+  <a href="https://sharpen.co.kr/business.html">법인 · 제조 · 기업</a>
+  <a href="https://sharpen.co.kr/projects.html">포트폴리오</a>
+  <a href="https://sharpen.co.kr/insights.html">인사이트</a>
+  <a href="https://sharpen.co.kr/diagnosis.html">상담신청</a>
+  <a class="mnav__tel" href="tel:01093339086">전화 상담 010-9333-9086</a>
+</div>
+
+<main id="main">
+
+<section class="shero" id="hero" data-scene="hero">
+  <div class="shero__in">
+    <nav class="crumb" aria-label="현재 위치">
+      <a class="crumb__back" href="index.html"><span aria-hidden="true">←</span> 메인</a>
+      <span class="crumb__path"><span>서비스</span><b aria-current="page">병원마케팅</b></span>
+    </nav>
+    <p class="shero__eye">Hospital Marketing</p>
+    <h1 class="shero__h"><span class="l1">환자가 찾는 곳에</span> <span class="l2">우리 병원이 먼저</span></h1>
+    <p class="shero__d">원장님은 진료에 집중하시고, 콘텐츠·광고·홈페이지는 같은 기준으로 움직이게 합니다.</p>
+    <div class="shero__btns">
+      <a class="btn btn--solid" href="https://sharpen.co.kr/diagnosis.html">우리 병원 무료 진단 <span aria-hidden="true">→</span></a>
+      <a class="btn btn--line" href="https://sharpen.co.kr/price.html#hospital">병원 가격 보기</a>
+    </div>
+  </div>
+  <div class="shero__side">
+    <ol class="toc" aria-label="이 페이지의 서비스">
+      <li><a href="#integrated"><em>01</em>마케팅(통합)</a></li>
+      <li><a href="#blog-youtube"><em>02</em>블로그 &amp; 유튜브 운영</a></li>
+      <li><a href="#staff"><em>03</em>마케팅자립 직원교육</a></li>
+      <li><a href="#ads"><em>04</em>광고집행</a></li>
+      <li><a href="#website"><em>05</em>홈페이지 제작</a></li>
+    </ol>
+  </div>
+  <nav class="tabs" aria-label="병원마케팅 하위 메뉴">
+    <a href="hospital.html" aria-current="page">병원마케팅</a>
+    <a href="https://sharpen.co.kr/hospital-ai.html">AI</a>
+    <a href="https://sharpen.co.kr/hospital-risk.html">리스크 관리</a>
+  </nav>
+</section>
+
+<section class="sec glance" id="glance" data-scene="glance">
+  <div class="sec__in">
+    <div class="sec__head">
+      <p class="eyebrow rv">At a Glance</p>
+      <h2 class="sec__h rv"><span class="thin">병원에 필요한 다섯 가지를</span><br />한 팀이 맡습니다.</h2>
+      <p class="sec__note rv">모든 가격은 부가세 별도 기본가격이며 상담 후 확정합니다.</p>
+    </div>
+    <ol class="gl">
+      <li class="rv"><a href="#integrated"><em class="gl__no">01</em><span class="gl__n"><b>마케팅(통합)</b><i>Integrated</i></span><span class="gl__d">블로그·인스타그램·페이스북을 정기적으로 관리합니다. 매출에 영향이 없으면 비용을 받지 않습니다.</span><span class="gl__p"><b>월 80만 원부터</b><i>성과연동</i></span></a></li>
+      <li class="rv"><a href="#blog-youtube"><em class="gl__no">02</em><span class="gl__n"><b>블로그 &amp; 유튜브 운영</b><i>Blog &amp; YouTube</i></span><span class="gl__d">정해진 요일에 방문 촬영합니다. 1주일에 1편 또는 2편. 블로그 순위 주간 리포트를 드립니다.</span><span class="gl__p"><b>월 150만 원부터</b><i>주 1편 기준</i></span></a></li>
+      <li class="rv"><a href="#staff"><em class="gl__no">03</em><span class="gl__n"><b>마케팅자립 직원교육</b><i>Staff Training</i></span><span class="gl__d">상담실장과 마케팅 담당 직원이 직접 운영할 수 있게 1개월 4회 교육합니다.</span><span class="gl__p"><b>월 90만 원부터</b><i>4회 과정</i></span></a></li>
+      <li class="rv"><a href="#ads"><em class="gl__no">04</em><span class="gl__n"><b>광고집행</b><i>Ads</i></span><span class="gl__d">네이버·구글·메타·유튜브 광고를 직접 운영하도록 가르치거나 대신 운영합니다.</span><span class="gl__p"><b>광고비 5천 원부터</b><i>운영비 상담 후 견적</i></span></a></li>
+      <li class="rv"><a href="#website"><em class="gl__no">05</em><span class="gl__n"><b>홈페이지 제작</b><i>Website</i></span><span class="gl__d">환자가 궁금해하는 순서로 설계합니다. 도메인과 서버는 병원 명의입니다.</span><span class="gl__p"><b>300만 원부터</b><i>1회</i></span></a></li>
+    </ol>
+    <div class="gl__more rv">
+      <a class="mo" href="https://sharpen.co.kr/hospital-risk.html"><span class="badge">Next</span><b>AI · 리스크 관리</b><span class="mo__d">AI 자동 게시, AEO/GEO, 의료광고 심의, 미스테리쇼퍼, 만족도 조사, 경쟁사 게시물 대응은 다음 페이지에 있습니다.</span><span class="mo__go">더 보기 <span aria-hidden="true">→</span></span></a>
+      <a class="mo" href="https://sharpen.co.kr/assets/docs/sharpen-hospital-marketing-proposal.pdf"><span class="badge">PDF</span><b>병원마케팅 제안서</b><span class="mo__d">병원 서비스 전체를 한 번에. 마케팅 · AI · 리스크 관리 · 15쪽 · 3.0MB</span><span class="mo__go">내려받기 <span aria-hidden="true">↓</span></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec sv" id="integrated" data-scene="s1">
+  <div class="sec__in sv__in">
+    <header class="sv__hd">
+      <p class="sv__no rv">01 <i></i> Integrated Marketing</p>
+      <h2 class="sv__h rv"><span class="thin">마케팅</span>(통합)</h2>
+      <p class="sv__tag rv"><span class="badge">기본마케팅</span></p>
+      <p class="sv__price rv">월 80만 원부터</p>
+      <a class="go rv" href="https://sharpen.co.kr/diagnosis.html">상담하기 <span aria-hidden="true">→</span></a>
+    </header>
+    <div class="sv__body">
+      <h3 class="sv__q rv">“환자가 검색에서 우리 병원을 못 찾아요”</h3>
+      <p class="sv__p rv">환자는 병원 이름보다 증상과 지역으로 먼저 검색합니다. 블로그·인스타그램·페이스북이 같은 기준으로 꾸준히 쌓여야 검색에서도, 상담실에서도 같은 병원으로 보입니다.</p>
+      <ol class="steps">
+        <li class="rv">블로그·인스타그램·페이스북을 정해진 주기로 관리합니다</li>
+        <li class="rv">시작 전 최근 1~2년 매출자료를 받아 기준으로 삼습니다</li>
+        <li class="rv">핵심 키워드의 네이버 블로그 순위를 매주 자동으로 기록해 리포트로 드립니다</li>
+        <li class="rv">모든 원고는 의료광고 금지 표현을 먼저 걸러냅니다</li>
+      </ol>
+      <p class="sv__meta rv"><span class="badge">과금 조건</span><b>매출에 영향이 없으면 비용을 받지 않습니다</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="prin" id="principle" data-scene="principle">
+  <div class="prin__in">
+    <p class="eyebrow rv">Pricing Principle</p>
+    <h2 class="prin__h lit" id="prinH">매출에 영향이 없으면 비용을 받지 않습니다.</h2>
+    <p class="prin__d rv">병원 기본마케팅(통합)에 적용하는 원칙입니다. 광고 매체비처럼 외부로 나가는 비용은 별도입니다.</p>
+    <ol class="prin__steps">
+      <li class="rv"><em>01</em><h3>시작 전 매출자료 확인</h3><p>최근 1년 또는 2년치 매출자료를 받아 기준으로 삼습니다.</p></li>
+      <li class="rv"><em>02</em><h3>진행하며 변화 추이 공유</h3><p>마케팅을 진행하는 동안 기준 대비 변화를 함께 확인합니다.</p></li>
+      <li class="rv"><em>03</em><h3>영향이 없으면 비용 없음</h3><p>매출에 변화가 없다면 기본마케팅 비용을 청구하지 않습니다.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec sv sv--r" id="blog-youtube" data-scene="s2">
+  <div class="sec__in sv__in">
+    <header class="sv__hd">
+      <p class="sv__no rv">02 <i></i> Blog &amp; YouTube</p>
+      <h2 class="sv__h rv"><span class="thin">블로그 &amp;</span><br />유튜브 운영</h2>
+      <p class="sv__tag rv"><span class="badge">방문 촬영</span></p>
+      <p class="sv__price rv">월 150만 원부터</p>
+      <a class="go rv" href="https://sharpen.co.kr/diagnosis.html">상담하기 <span aria-hidden="true">→</span></a>
+    </header>
+    <div class="sv__body">
+      <h3 class="sv__q rv">“원장님 설명을 영상으로 남기고 싶은데 시간이 없어요”</h3>
+      <ol class="steps">
+        <li class="rv">정해진 요일에 병원으로 찾아가 촬영합니다. 1주일에 1편 또는 2편 상품이 있습니다</li>
+        <li class="rv">환자가 자주 묻는 질문으로 주제를 정하고, 기획·대본·편집·썸네일까지 맡습니다</li>
+        <li class="rv">병원 블로그를 함께 운영하고, 핵심 키워드 순위를 매주 자동으로 기록해 리포트로 드립니다</li>
+        <li class="rv">순위가 떨어진 글은 바로 보완합니다</li>
+      </ol>
+      <p class="sv__meta rv"><span class="badge">사례</span><b>더건강한치과</b><span>블로그 순위 주간 자동 관리</span></p>
+      <figure class="sv__fig rv"><img src="assets/hospital/still-shorts-clinic.webp" alt="자막을 넣은 병원 마케팅 영상 장면" width="700" height="394" loading="lazy" decoding="async" /></figure>
+      <p class="sv__small rv">비용은 촬영 편수(주 1편 · 주 2편)와 촬영 시간에 따라 달라집니다. 블로그 순위 주간 리포트는 모든 운영 상품에 포함됩니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sv" id="staff" data-scene="s3">
+  <div class="sec__in sv__in">
+    <header class="sv__hd">
+      <p class="sv__no rv">03 <i></i> Staff Training</p>
+      <h2 class="sv__h rv"><span class="thin">마케팅자립</span><br />직원교육</h2>
+      <p class="sv__tag rv"><span class="badge">보통 1개월 4회</span></p>
+      <p class="sv__price rv">월 90만 원부터</p>
+      <a class="go rv" href="https://sharpen.co.kr/diagnosis.html">교육 상담 <span aria-hidden="true">→</span></a>
+    </header>
+    <div class="sv__body">
+      <h3 class="sv__q sv__q--plain rv">대행사가 바뀔 때마다 처음부터 다시 시작하지 않도록, 병원 안에 마케팅 역량을 남깁니다.</h3>
+      <dl class="spec">
+        <div class="rv"><dt>대상</dt><dd>상담실장, 마케팅 담당 직원</dd></div>
+        <div class="rv"><dt>블로그</dt><dd>환자가 읽고 예약하는 글의 구조</dd></div>
+        <div class="rv"><dt>콘텐츠 이해</dt><dd>진료 정보를 콘텐츠로 바꾸는 방법</dd></div>
+        <div class="rv"><dt>광고 운영</dt><dd>네이버·메타 광고를 직접 세팅하고 확인하는 법</dd></div>
+        <div class="rv"><dt>유튜브 기획</dt><dd>원장님 영상 주제 정하기와 대본</dd></div>
+        <div class="rv"><dt>디자인</dt><dd>썸네일·카드뉴스를 직접 만드는 법</dd></div>
+      </dl>
+      <figure class="sv__fig sv__fig--wide rv"><img src="assets/hospital/class-lecture.webp" alt="마케팅 교육 현장" width="1000" height="750" loading="lazy" decoding="async" /></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec sv sv--band" id="ads" data-scene="s4">
+  <div class="sec__in sv__in">
+    <header class="sv__hd">
+      <p class="sv__no rv">04 <i></i> Ads</p>
+      <h2 class="sv__h rv"><span class="thin">광고</span>집행</h2>
+      <p class="sv__price rv">광고비 5천 원부터 <small>운영비 상담 후 견적</small></p>
+    </header>
+    <div class="sv__body">
+      <p class="sv__p sv__p--lg rv">네이버 파워링크·플레이스, 구글, 메타, 유튜브 광고를 병원 예산에 맞게 고릅니다. 직원이 직접 운영할 수 있게 가르치거나, 샤픈이 대신 운영합니다. 의료광고 심의가 필요한 소재는 리스크 관리와 함께 확인합니다.</p>
+      <a class="mo mo--one rv" href="https://sharpen.co.kr/ads.html#hospital"><span class="badge">광고집행 페이지</span><b>병원 광고 매체와 과금 방식 비교</b><span class="mo__go">자세히 보기 <span aria-hidden="true">→</span></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec sv sv--r" id="website" data-scene="s5">
+  <div class="sec__in sv__in">
+    <header class="sv__hd">
+      <p class="sv__no rv">05 <i></i> Website</p>
+      <h2 class="sv__h rv"><span class="thin">홈페이지</span> 제작</h2>
+      <p class="sv__tag rv"><span class="badge">병원 홈페이지</span></p>
+      <p class="sv__price rv">300만 원부터</p>
+      <a class="go rv" href="https://sharpen.co.kr/diagnosis.html">상담하기 <span aria-hidden="true">→</span></a>
+    </header>
+    <div class="sv__body">
+      <h3 class="sv__q rv">“환자가 홈페이지를 보고도 전화로 다시 물어봐요”</h3>
+      <ol class="steps">
+        <li class="rv">진료과목 → 의료진 → 장비·과정 → 비용·예약, 환자가 궁금해하는 순서로 설계합니다</li>
+        <li class="rv">도메인과 서버는 항상 병원 명의로 등록합니다</li>
+        <li class="rv">의료광고 금지 표현을 확인한 뒤 오픈합니다</li>
+        <li class="rv">블로그·유튜브·예약을 홈페이지와 연결합니다</li>
+      </ol>
+      <p class="sv__meta rv"><span class="badge">사례</span><b>천안김안과 신불당</b><b>달리기한의원</b><b>리본산부인과</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec hw" id="clients" data-scene="clients">
+  <div class="sec__in">
+    <div class="sec__head">
+      <p class="eyebrow rv">Clients</p>
+      <h2 class="sec__h rv"><span class="thin">함께한</span> 병원</h2>
+    </div>
+    <ul class="hn" id="clNames">
+      <li>천안김안과</li><li>청주김안과</li><li>더건강한치과</li><li>서울센트럴치과</li><li>불당치과</li><li>불당동치과</li><li>안양치과</li><li>불당동당진퍼스트치과</li><li>연세원비뇨기과</li><li>베스트남성의원</li><li>새로나병원</li><li>리본산부인과</li><li>밝은신안과의원</li><li>달리기한의원</li><li>안양메가탑한의원</li><li>천안바른요양병원</li><li>아산설화실버존</li><li>이담언어심리치료</li><li class="hn__etc">그 외 다수</li>
+    </ul>
+    <div class="hc">
+      <a class="hcard rv" href="https://sharpen.co.kr/projects.html"><span class="hcard__img"><img src="assets/work/case-kimeye.webp" alt="천안김안과 신불당 홈페이지" width="480" height="300" loading="lazy" decoding="async" /></span><b>천안김안과 신불당</b><span class="tags"><i>라식</i><i>라섹</i><i>드림렌즈</i><i>백내장</i><i>노안</i></span></a>
+      <a class="hcard rv" href="https://sharpen.co.kr/projects.html"><span class="hcard__img"><img src="assets/work/case-runkm.webp" alt="달리기한의원 홈페이지" width="480" height="300" loading="lazy" decoding="async" /></span><b>달리기한의원</b><span class="tags"><i>러닝 분석</i><i>통증관리</i><i>재활</i></span></a>
+      <a class="hcard rv" href="https://sharpen.co.kr/projects.html"><span class="hcard__img"><img src="assets/work/case-reborn.webp" alt="리본산부인과 홈페이지" width="480" height="300" loading="lazy" decoding="async" /></span><b>리본산부인과</b><span class="tags"><i>아산 탕정</i><i>여성검진</i><i>여성질환</i><i>갱년기</i></span></a>
+    </div>
+    <div class="hc hc--4">
+      <a class="hcard rv" href="https://sharpen.co.kr/projects.html"><span class="hcard__img"><img src="assets/work/case-healthdental.webp" alt="더건강한치과 홈페이지 화면" width="480" height="300" loading="lazy" decoding="async" /></span><b>더건강한치과</b></a>
+      <a class="hcard rv" href="https://sharpen.co.kr/projects.html"><span class="hcard__img"><img src="assets/work/case-scdental.webp" alt="서울센트럴치과 홈페이지 화면" width="480" height="300" loading="lazy" decoding="async" /></span><b>서울센트럴치과</b></a>
+      <a class="hcard rv" href="https://sharpen.co.kr/projects.html"><span class="hcard__img"><img src="assets/work/case-srnh.webp" alt="새로나병원 홈페이지 화면" width="480" height="300" loading="lazy" decoding="async" /></span><b>새로나병원</b></a>
+      <a class="hcard rv" href="https://sharpen.co.kr/hospital-risk.html"><span class="hcard__img"><img src="assets/hospital/still-eye-call.webp" alt="안과 전화응대 교육 영상" width="700" height="394" loading="lazy" decoding="async" /></span><b>안과 전화응대</b><span class="tags"><i>미스테리쇼퍼</i><i>응대 교육</i></span></a>
+    </div>
+    <p class="hw__more rv"><a class="go" href="https://sharpen.co.kr/projects.html">포트폴리오 전체 보기 <span aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<section class="sec faq" id="faq" data-scene="faq">
+  <div class="sec__in faq__in">
+    <div class="sec__head">
+      <p class="eyebrow rv">FAQ</p>
+      <h2 class="sec__h rv"><span class="thin">자주 묻는</span> 질문</h2>
+    </div>
+    <div class="faq__list">
+      <details class="rv" open><summary>기본마케팅은 정말 매출에 영향이 없으면 비용이 없나요?<i aria-hidden="true"></i></summary><p>네. 시작 전 최근 1~2년 매출자료를 기준으로 삼고 진행하며 변화 추이를 함께 확인합니다. 매출에 영향이 없으면 기본마케팅 비용을 청구하지 않습니다. 광고 매체비처럼 외부로 나가는 비용은 별도입니다.</p></details>
+      <details class="rv"><summary>기본마케팅에는 무엇이 포함되나요?<i aria-hidden="true"></i></summary><p>블로그·인스타그램·페이스북 정기 관리와 블로그 순위 주간 리포트가 포함됩니다. 월 80만 원부터이며(부가세 별도), 유튜브 촬영은 '블로그 &amp; 유튜브 운영'으로 따로 진행합니다.</p></details>
+      <details class="rv"><summary>유튜브 촬영에 원장님 시간이 얼마나 드나요?<i aria-hidden="true"></i></summary><p>정해진 요일에 병원으로 찾아가 촬영합니다. 주제와 대본은 미리 준비해 가서 원장님은 카메라 앞에서 설명만 하시면 됩니다. 1주일에 1편 또는 2편 상품이 있고, 월 150만 원부터입니다.</p></details>
+      <details class="rv"><summary>직원교육을 받으면 대행 없이 운영할 수 있나요?<i aria-hidden="true"></i></summary><p>그것이 목표입니다. 상담실장과 마케팅 담당 직원에게 블로그, 콘텐츠, 광고 운영, 유튜브 기획, 디자인을 1개월 4회 과정으로 교육합니다. 월 90만 원부터(부가세 별도)입니다.</p></details>
+      <details class="rv"><summary>의료광고 규제는 어떻게 지키나요?<i aria-hidden="true"></i></summary><p>모든 원고에서 치료경험담, 과장·비교 표현, 시술 장면 노출 같은 금지 표현을 먼저 걸러냅니다. 사전심의가 필요한 광고는 심의 신청을 대행하고, 보건소 민원도 직접 대응합니다. <a href="https://sharpen.co.kr/hospital-risk.html">리스크 관리</a> 페이지에서 자세히 보실 수 있습니다.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta scta" id="cta" data-scene="cta">
+  <p class="eyebrow rv">Hospital Check</p>
+  <h2 class="cta__h rv"><span class="thin">우리 병원이 검색에서</span><br />어떻게 보이는지부터 확인하세요.</h2>
+  <p class="cta__d rv">병원 이름과 진료과목을 알려주시면 블로그·플레이스·AI 검색 화면을 먼저 진단해 드립니다. 방문 상담은 무료입니다.</p>
+  <div class="cta__btns rv">
+    <a class="btn btn--solid btn--xl" href="https://sharpen.co.kr/diagnosis.html">우리 병원 무료 진단 <span aria-hidden="true">→</span></a>
+    <a class="btn btn--line btn--xl" href="tel:01093339086">전화 상담 010-9333-9086</a>
+  </div>
+  <p class="scta__links rv"><a class="go" href="https://sharpen.co.kr/price.html#hospital">가격정보 보기 <span aria-hidden="true">→</span></a><a class="go" href="index.html"><span aria-hidden="true">←</span> 메인으로 돌아가기</a></p>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="ft__top">
+    <a class="ft__brand" href="index.html"><span class="mark"><img src="assets/logo.png" alt="SHARPEN 로고" width="165" height="187" loading="lazy" /></span>SHARPEN</a>
+    <p class="ft__say">홈페이지, 블로그, 플레이스? 고객이 찾아오는 가장 빠른 길.</p>
+  </div>
+  <ul class="ft__info">
+    <li>상호 : 샤픈(sharpen)</li><li>대표자 : 장준무</li><li>사업자등록번호 : 312-29-29333</li>
+    <li>주소 : 충남 천안시 서북구 1공단 4길 25, 2층 228호</li><li>전화 : 010-9333-9086</li><li>이메일 : mysharpen@naver.com</li>
+  </ul>
+  <p class="ft__c">© 2026 SHARPEN. All rights reserved.</p>
+</footer>
+
+<nav class="rail" id="rail" aria-label="서비스 바로가기">
+  <a href="#integrated" title="마케팅(통합)">01</a><a href="#blog-youtube" title="블로그 &amp; 유튜브 운영">02</a><a href="#staff" title="마케팅자립 직원교육">03</a><a href="#ads" title="광고집행">04</a><a href="#website" title="홈페이지 제작">05</a>
+</nav>
+
+<nav class="pill" aria-label="시안 전환"><span>시안</span><a href="../">A</a><a href="../3/" aria-current="page">3</a><a href="../5/">5</a><a href="../6/">6</a></nav>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+<script src="js/light.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/sub.js" defer></script>
+</body>
+</html>
