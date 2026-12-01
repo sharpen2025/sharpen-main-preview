@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko" class="no-gl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>샤픈 SHARPEN, 메인 시안 6 (움직이는 3D 오브젝트)</title>
+<meta name="description" content="2011년 천안에서 시작한 온라인 마케팅 회사 샤픈. 홈페이지·블로그·광고로 온라인 영업 시스템 구축.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f1f1ef">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="hd" id="hd">
+ <a class="hd__brand" href="https://sharpen.co.kr/" aria-label="SHARPEN 홈으로"><img src="assets/logo.png" alt="SHARPEN 로고" width="26" height="30"><span>SHARPEN</span></a>
+ <nav class="hd__nav" aria-label="주 메뉴"><a href="https://sharpen.co.kr/why.html">왜 샤픈인가</a><a href="https://sharpen.co.kr/hospital.html">병원마케팅</a><a href="https://sharpen.co.kr/smallbiz.html">소상공인</a><a href="https://sharpen.co.kr/business.html">법인 · 제조 · 기업</a><a href="https://sharpen.co.kr/projects.html">포트폴리오</a><a href="https://sharpen.co.kr/insights.html">인사이트</a></nav>
+ <a class="hd__cta" href="https://sharpen.co.kr/diagnosis.html">상담신청 <span aria-hidden="true">→</span></a>
+ <button class="hd__menu" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
+</header>
+<div class="mnav" id="mnav" hidden><a href="https://sharpen.co.kr/why.html">왜 샤픈인가</a><a href="https://sharpen.co.kr/hospital.html">병원마케팅</a><a href="https://sharpen.co.kr/smallbiz.html">소상공인</a><a href="https://sharpen.co.kr/business.html">법인 · 제조 · 기업</a><a href="https://sharpen.co.kr/projects.html">포트폴리오</a><a href="https://sharpen.co.kr/insights.html">인사이트</a><a href="https://sharpen.co.kr/diagnosis.html">상담신청</a><a class="mnav__tel" href="tel:01093339086">전화 상담 010-9333-9086</a></div>
+<main id="main">
+<section class="hero" data-scene="hero">
+ <div class="hero__top">
+  <h1 class="hero__h">고객이 찾아오는<br>가장 빠른 길.</h1>
+  <div class="hero__side">
+   <p class="hero__d">홈페이지·블로그·광고로 <br>온라인 영업 시스템 구축</p>
+   <div class="btns">
+    <a class="btn btn--red" href="https://sharpen.co.kr/diagnosis.html">온라인 영업 진단받기 <span aria-hidden="true">→</span></a>
+    <a class="btn btn--line" href="https://sharpen.co.kr/projects.html">프로젝트 보기</a>
+   </div>
+  </div>
+ </div>
+ <div class="stage" id="stage">
+  <div class="stage__fb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="stage__tip" aria-hidden="true"><span class="pc">커서로 밀어 보세요</span><span class="mo">손가락으로 밀어 보세요</span></p>
+  <p class="stage__since">Since 2011, Cheonan</p>
+ </div>
+</section>
+<section class="say say--a" data-scene="scatter">
+ <div class="say__in rv">
+  <p class="eyebrow">What We Do</p>
+  <p class="say__t">기업의 강점을 찾아<br>고객이 이해할 수 있는 언어로 바꾸고,</p>
+ </div>
+</section>
+<section class="say say--b" data-scene="grid">
+ <div class="say__in rv">
+  <p class="say__t">문의가 발생하는<br>온라인 영업 구조를<br>설계합니다.</p>
+  <dl class="facts">
+   <div><dt>15년</dt><dd>2011년부터</dd></div>
+   <div><dt>1,000여개</dt><dd>의 클라이언트와 함께</dd></div>
+  </dl>
+ </div>
+</section>
+<div class="svhead" data-scene="svc1"><div class="rv"><p class="eyebrow">Service Scope</p><h2 class="h2">하나의 메시지가<br>모든 채널에서 움직이게 합니다.</h2></div></div>
+<section class="sv sv--l" data-scene="svc1">
+ <div class="sv__in rv">
+  <p class="sv__no"><b>01</b><span>/ 03</span><em>Hospital Marketing</em></p>
+  <h3 class="sv__h">병원마케팅</h3>
+  <p class="sv__lead">환자가 찾는 곳에 우리 병원이 먼저</p>
+  <p class="sv__d">원장님은 진료에 집중하시고, 콘텐츠·광고·홈페이지는 같은 기준으로 움직이게 합니다.</p>
+  <ul class="chips"><li>마케팅(통합)</li><li>블로그 &amp; 유튜브 운영</li><li>마케팅자립 직원교육</li><li>광고집행</li><li>홈페이지 제작</li></ul>
+  <a class="go" href="https://sharpen.co.kr/hospital.html">병원마케팅 보기 <span aria-hidden="true">→</span></a>
+ </div>
+</section>
+<section class="sv sv--r" data-scene="svc2">
+ <div class="sv__in rv">
+  <p class="sv__no"><b>02</b><span>/ 03</span><em>Small Business</em></p>
+  <h3 class="sv__h">소상공인<br>블로그 &amp; 마케팅</h3>
+  <p class="sv__lead">이제는 사장님이 직접 하세요.</p>
+  <p class="sv__d">1주일에 한 번 1시간, 블로그와 네이버 플레이스를 함께 쓰고 고칩니다.</p>
+  <ul class="chips"><li>마케팅 컨설팅</li><li>블로그 대행</li><li>블로그 교육</li><li>마케팅자립 교육</li><li>광고집행</li></ul>
+  <a class="go" href="https://sharpen.co.kr/smallbiz.html">소상공인 서비스 보기 <span aria-hidden="true">→</span></a>
+ </div>
+</section>
+<section class="sv sv--c" data-scene="svc3">
+ <div class="sv__in rv">
+  <p class="sv__no"><b>03</b><span>/ 03</span><em>Corporate · Manufacturing</em></p>
+  <h3 class="sv__h">법인 · 제조 · 기업</h3>
+  <p class="sv__lead">기업의 온라인화를 책임집니다.</p>
+  <p class="sv__d">강점 발견부터 홈페이지·콘텐츠·광고·측정까지 90일 동안 온라인 영업 구조를 만듭니다.</p>
+  <ul class="chips"><li>온라인 영업팀 구축</li><li>맞춤 프로그램 개발</li><li>제조기업 전문 홈페이지</li><li>기업 블로그 운영</li><li>온라인 문제해결</li><li>광고집행</li></ul>
+  <a class="go" href="https://sharpen.co.kr/business.html">법인·제조·기업 보기 <span aria-hidden="true">→</span></a>
+ </div>
+</section>
+<section class="work" id="work" data-scene="work">
+ <div class="work__head rv">
+  <div><p class="eyebrow">Selected Work</p><h2 class="h2">무엇을 만들었는지가 아니라<br>무엇이 달라졌는지를 보여드립니다.</h2></div>
+  <a class="btn btn--line" href="https://sharpen.co.kr/projects.html">프로젝트 보기 <span aria-hidden="true">→</span></a>
+ </div>
+ <div class="work__grid"><a class="wk" href="https://sharpen.co.kr/projects.html"><span class="wk__img"><img src="assets/work/case-kimeye.webp" alt="천안김안과 신불당 화면" width="480" height="300" loading="lazy" decoding="async"></span><span class="wk__n">천안김안과 신불당</span><span class="wk__go" aria-hidden="true">→</span></a><a class="wk" href="https://sharpen.co.kr/projects.html"><span class="wk__img"><img src="assets/work/case-healthdental.webp" alt="더건강한치과 화면" width="480" height="300" loading="lazy" decoding="async"></span><span class="wk__n">더건강한치과</span><span class="wk__go" aria-hidden="true">→</span></a><a class="wk" href="https://sharpen.co.kr/projects.html"><span class="wk__img"><img src="assets/work/case-trailrunners.webp" alt="트레일러너들 화면" width="480" height="300" loading="lazy" decoding="async"></span><span class="wk__n">트레일러너들</span><span class="wk__go" aria-hidden="true">→</span></a><a class="wk" href="https://sharpen.co.kr/projects.html"><span class="wk__img"><img src="assets/work/case-reborn.webp" alt="리본산부인과 화면" width="480" height="300" loading="lazy" decoding="async"></span><span class="wk__n">리본산부인과</span><span class="wk__go" aria-hidden="true">→</span></a><a class="wk" href="https://sharpen.co.kr/projects.html"><span class="wk__img"><img src="assets/work/case-scdental.webp" alt="서울센트럴치과 화면" width="480" height="300" loading="lazy" decoding="async"></span><span class="wk__n">서울센트럴치과</span><span class="wk__go" aria-hidden="true">→</span></a><a class="wk" href="https://sharpen.co.kr/projects.html"><span class="wk__img"><img src="assets/work/case-caceo.webp" alt="천안아산상인회 회원 포털 (caceo.kr) 화면" width="480" height="300" loading="lazy" decoding="async"></span><span class="wk__n">천안아산상인회 회원 포털 (caceo.kr)</span><span class="wk__go" aria-hidden="true">→</span></a><a class="wk" href="https://sharpen.co.kr/projects.html"><span class="wk__img"><img src="assets/work/case-srnh.webp" alt="새로나병원 화면" width="480" height="300" loading="lazy" decoding="async"></span><span class="wk__n">새로나병원</span><span class="wk__go" aria-hidden="true">→</span></a><a class="wk" href="https://sharpen.co.kr/projects.html"><span class="wk__img"><img src="assets/work/case-runkm.webp" alt="달리기한의원 화면" width="480" height="300" loading="lazy" decoding="async"></span><span class="wk__n">달리기한의원</span><span class="wk__go" aria-hidden="true">→</span></a><a class="wk" href="https://sharpen.co.kr/projects.html"><span class="wk__img"><img src="assets/work/case-muju.webp" alt="무주반딧불 평화마라톤 참가접수 시스템 화면" width="480" height="300" loading="lazy" decoding="async"></span><span class="wk__n">무주반딧불 평화마라톤 참가접수 시스템</span><span class="wk__go" aria-hidden="true">→</span></a></div>
+ <div class="work__thumbs"><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/taesung.webp" alt="태성기계 화면" width="480" height="300" loading="lazy" decoding="async"><span>태성기계</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/samhyun.webp" alt="삼현엔지니어링 화면" width="480" height="300" loading="lazy" decoding="async"><span>삼현엔지니어링</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/hoo-eng.webp" alt="후엔지니어링 화면" width="480" height="300" loading="lazy" decoding="async"><span>후엔지니어링</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/greenpolytech.webp" alt="그린폴리텍 화면" width="480" height="300" loading="lazy" decoding="async"><span>그린폴리텍</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/jd-automotive.webp" alt="제이디오토모티브 화면" width="480" height="300" loading="lazy" decoding="async"><span>제이디오토모티브</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/btl.webp" alt="비티엘첨단소재 화면" width="480" height="300" loading="lazy" decoding="async"><span>비티엘첨단소재</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/north-cheonan-idc.webp" alt="북천안 IDC센터 화면" width="480" height="300" loading="lazy" decoding="async"><span>북천안 IDC센터</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/hwawoo.webp" alt="화우엔지니어링 화면" width="480" height="300" loading="lazy" decoding="async"><span>화우엔지니어링</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/dongwon-pni.webp" alt="동원피앤아이 화면" width="480" height="300" loading="lazy" decoding="async"><span>동원피앤아이</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/triel.webp" alt="트리엘 화면" width="480" height="300" loading="lazy" decoding="async"><span>트리엘</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/jungwon.webp" alt="중원기계 화면" width="480" height="300" loading="lazy" decoding="async"><span>중원기계</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/hyosung-tool.webp" alt="효성툴시스템 화면" width="480" height="300" loading="lazy" decoding="async"><span>효성툴시스템</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/yedang.webp" alt="예당네츄럴팜 화면" width="480" height="300" loading="lazy" decoding="async"><span>예당네츄럴팜</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/elastem.webp" alt="엘라스템 화면" width="480" height="300" loading="lazy" decoding="async"><span>엘라스템</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/dahan.webp" alt="다한기업 화면" width="480" height="300" loading="lazy" decoding="async"><span>다한기업</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/nf.webp" alt="엔에프 화면" width="480" height="300" loading="lazy" decoding="async"><span>엔에프</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/jaesung.webp" alt="재성 화면" width="480" height="300" loading="lazy" decoding="async"><span>재성</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/elight.webp" alt="엘라이트 화면" width="480" height="300" loading="lazy" decoding="async"><span>엘라이트</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/seogang.webp" alt="서강엔지니어링 화면" width="480" height="300" loading="lazy" decoding="async"><span>서강엔지니어링</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/k2system.webp" alt="케이투시스템 화면" width="480" height="300" loading="lazy" decoding="async"><span>케이투시스템</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/yi-tech.webp" alt="와이아이테크 화면" width="480" height="300" loading="lazy" decoding="async"><span>와이아이테크</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/jdtech.webp" alt="제이디테크 화면" width="480" height="300" loading="lazy" decoding="async"><span>제이디테크</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/kni.webp" alt="케이앤아이 화면" width="480" height="300" loading="lazy" decoding="async"><span>케이앤아이</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/uns-energy.webp" alt="유앤에스에너지 화면" width="480" height="300" loading="lazy" decoding="async"><span>유앤에스에너지</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/raon-cnc.webp" alt="라온씨앤씨 화면" width="480" height="300" loading="lazy" decoding="async"><span>라온씨앤씨</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/jaehyun.webp" alt="재현건설산업 화면" width="480" height="300" loading="lazy" decoding="async"><span>재현건설산업</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/em.webp" alt="이엠 화면" width="480" height="300" loading="lazy" decoding="async"><span>이엠</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/cheonan-3rd-complex.webp" alt="천안제3산업단지 입주기업체협의회 화면" width="480" height="300" loading="lazy" decoding="async"><span>천안제3산업단지 입주기업체협의회</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/nations.webp" alt="네이션스 화면" width="480" height="300" loading="lazy" decoding="async"><span>네이션스</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/gts.webp" alt="지티에스 화면" width="480" height="300" loading="lazy" decoding="async"><span>지티에스</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/happybio.webp" alt="해피바이오 화면" width="480" height="300" loading="lazy" decoding="async"><span>해피바이오</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/meister.webp" alt="메이스터 화면" width="480" height="300" loading="lazy" decoding="async"><span>메이스터</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/sangwon.webp" alt="상원화성 화면" width="480" height="300" loading="lazy" decoding="async"><span>상원화성</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/snetech.webp" alt="에스엔이텍 화면" width="480" height="300" loading="lazy" decoding="async"><span>에스엔이텍</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/jusung.webp" alt="주성건업 화면" width="480" height="300" loading="lazy" decoding="async"><span>주성건업</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/hubtech.webp" alt="허브테크 화면" width="480" height="300" loading="lazy" decoding="async"><span>허브테크</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/yuwon.webp" alt="유원산업 화면" width="480" height="300" loading="lazy" decoding="async"><span>유원산업</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/daedong.webp" alt="대동엠테크 화면" width="480" height="300" loading="lazy" decoding="async"><span>대동엠테크</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/reborn-clinic.webp" alt="리본산부인과 화면" width="480" height="300" loading="lazy" decoding="async"><span>리본산부인과</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/cheonan-kim-eye.webp" alt="천안김안과 신불당 화면" width="480" height="300" loading="lazy" decoding="async"><span>천안김안과 신불당</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/dalligi-clinic.webp" alt="달리기한의원 화면" width="480" height="300" loading="lazy" decoding="async"><span>달리기한의원</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/cse.webp" alt="씨에스이 화면" width="480" height="300" loading="lazy" decoding="async"><span>씨에스이</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/alive.webp" alt="얼라이브코퍼레이션 화면" width="480" height="300" loading="lazy" decoding="async"><span>얼라이브코퍼레이션</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/mec.webp" alt="엠이씨 화면" width="480" height="300" loading="lazy" decoding="async"><span>엠이씨</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/sanghyun-steel.webp" alt="상현스틸 화면" width="480" height="300" loading="lazy" decoding="async"><span>상현스틸</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/lnp.webp" alt="엘앤피 화면" width="480" height="300" loading="lazy" decoding="async"><span>엘앤피</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/daeseung.webp" alt="대승공업 화면" width="480" height="300" loading="lazy" decoding="async"><span>대승공업</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/jbsystem.webp" alt="제이비시스템 화면" width="480" height="300" loading="lazy" decoding="async"><span>제이비시스템</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/chungho.webp" alt="청호정밀 화면" width="480" height="300" loading="lazy" decoding="async"><span>청호정밀</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/dschem.webp" alt="디에스켐 화면" width="480" height="300" loading="lazy" decoding="async"><span>디에스켐</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/paxis.webp" alt="팩시스 화면" width="480" height="300" loading="lazy" decoding="async"><span>팩시스</span></a><a class="tm" href="https://sharpen.co.kr/projects.html"><img src="assets/work/sangji.webp" alt="상지기건 화면" width="480" height="300" loading="lazy" decoding="async"><span>상지기건</span></a></div>
+</section>
+<section class="cl" data-scene="clients">
+ <div class="cl__in rv">
+  <p class="eyebrow">Our Clients</p>
+  <h2 class="h2">15년, 1,000여개의 클라이언트와 함께</h2>
+  <p class="cl__d">법인·제조·의료·소상공인까지, 2011년부터 다양한 업종의 기업들이 샤픈의 클라이언트로 함께하고 있습니다.</p>
+  <ul class="cl__names"><li>트리엘</li><li>대한유통</li><li>태산</li><li>새로나병원</li><li>씨엔케이로지스</li><li>그랜모</li><li>동양냉동</li><li>엠에스쎌텍</li><li>뚝빙</li><li>더건강한치과</li><li>유한이엔씨</li><li>크래프트파워콘</li><li>태성기계</li><li>테라이엔이</li><li>천안중증장애인자립생활센터</li><li>혁신과공감</li><li>불당동치과</li><li>최승옥폐백</li><li>케이투시스템</li><li>후엔지니어링</li><li>이엔에스</li><li>하나로코튼</li><li>자연앤푸드</li><li>태성LCD</li><li>엘라스템</li><li>CTS충북방송</li><li>태영컨설팅</li><li>삼현엔지니어링</li><li>그린에너지</li><li>지피코</li><li>천안장례식장</li><li>엠에스푸드</li><li>케이엔씨</li><li>한원스틸</li><li>동원정보통신</li><li>건설안전보건교육원</li><li>쁘램요가학원</li><li>하늘현수막</li><li>카스전자저울</li><li>세협</li><li>해피바이오</li><li>한국차인회</li><li>현대유리</li><li>피그팩토리</li><li>성우무역</li><li>네이션스</li><li>예진원색정보</li><li>기산판넬</li><li>제이공사</li><li>그린폴리텍</li><li>정우약품</li><li>중부공조</li><li>한울법률사무소</li><li>뉴하우징</li><li>비투솔루션</li><li>서강엔지니어링</li><li>천안김안과</li><li>달리기한의원</li><li>리본산부인과</li><li>서울센트럴치과</li></ul>
+  <p class="cl__more"><a class="go" href="https://sharpen.co.kr/projects.html">전체 고객 보기 <span aria-hidden="true">→</span></a></p>
+ </div>
+</section>
+<section class="cta" data-scene="contact">
+ <div class="cta__in rv">
+  <p class="eyebrow">Online Sales Diagnosis</p>
+  <h2 class="cta__h">지금 홈페이지에 필요한 것은<br>새로운 디자인일까요, 새로운 전략일까요?</h2>
+  <p class="cta__d">현재 홈페이지와 온라인 채널을 확인하고 가장 먼저 개선해야 할 문제를 찾아드립니다.</p>
+  <div class="cta__drop"><a class="btn btn--white btn--xl" id="ctaBtn" href="https://sharpen.co.kr/diagnosis.html">온라인 영업 진단받기 <span aria-hidden="true">→</span></a></div>
+  <p class="cta__tel"><a href="tel:01093339086">전화 상담 010-9333-9086</a></p>
+ </div>
+</section>
+</main>
+<footer class="ft">
+ <div class="ft__top">
+  <a class="ft__brand" href="https://sharpen.co.kr/"><span class="ft__mark"><img src="assets/logo.png" alt="SHARPEN 로고" width="26" height="30" loading="lazy"></span>SHARPEN</a>
+  <p class="ft__say">홈페이지, 블로그, 플레이스? 고객이 찾아오는 가장 빠른 길.</p>
+ </div>
+ <ul class="ft__info"><li>상호 : 샤픈(sharpen)</li><li>대표자 : 장준무</li><li>사업자등록번호 : 312-29-29333</li><li>주소 : 충남 천안시 서북구 1공단 4길 25, 2층 228호</li><li>전화 : 010-9333-9086</li><li>이메일 : mysharpen@naver.com</li></ul>
+ <p class="ft__c">© 2026 SHARPEN. All rights reserved.</p>
+</footer>
+<nav class="pill" aria-label="시안 바꾸기"><span>시안</span><a href="../">A</a><a href="../3/">3</a><a href="../5/">5</a><a href="../6/" aria-current="page">6</a></nav>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
