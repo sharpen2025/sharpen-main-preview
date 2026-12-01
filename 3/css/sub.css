@@ -174,7 +174,7 @@ html:not(.js) .hn li,.reduced .hn li{color:rgba(255,255,255,.8)}
   .toc{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;border-top:0;min-width:0}
   .toc a{border-top:1px solid rgba(255,255,255,.3);border-bottom:0;font-size:14.5px;gap:10px;padding:12px 2px}
   .toc li:last-child{grid-column:1/-1}
-  .tabs{padding:14px 0 76px;overflow-x:auto}
+  .tabs{padding:14px 0 22px;overflow-x:auto}
   .tabs a{white-space:nowrap}
   .gl a{grid-template-columns:40px 1fr auto;gap:6px 14px;padding:22px 4px}
   .gl__d{grid-column:2/-1;grid-row:2;font-size:15.5px}
