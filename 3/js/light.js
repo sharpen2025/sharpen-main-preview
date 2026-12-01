@@ -25,7 +25,7 @@
       '#define OCT ' + oct,
       'uniform vec2 uRes;uniform float uT;uniform vec2 uM;uniform float uMF;',
       'uniform vec3 uC1;uniform vec3 uC2;uniform vec3 uC3;uniform vec2 uCen;',
-      'uniform float uSize;uniform float uBeam;uniform float uFill;uniform float uGain;uniform float uShift;',
+      'uniform float uSize;uniform float uBeam;uniform float uFill;uniform float uGain;uniform float uShift;uniform float uFil;uniform float uEdge;',
       'const vec3 BG=vec3(.027,.02,.024);',
       'float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
       'float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*f*(f*(f*6.-15.)+10.);',
@@ -49,12 +49,16 @@
       ' float bw=.1+.36*(.5-p.y);',                               // 위에서 내려와 아래로 퍼지는 빛줄기
       ' float beam=exp(-bx*bx/(bw*bw))*(.5+.5*smoothstep(-.7,.5,p.y));',
       ' float mask=mix(blob,beam,uBeam);',
+      ' vec2 ed=abs(uv-.5)*2.;',
+      ' float eg=max(smoothstep(.34,.98,ed.x+w.y*.5),smoothstep(.5,1.02,ed.y+w.x*.4)*.85);',   // 화면 가장자리에서 살아 있는 빛 (서브페이지용, 기본 0)
+      ' mask=max(mask,eg*uEdge);',
       ' mask=mix(mask,1.,uFill);',
       ' float glow=exp(-md*5.5)*uMF;',
       ' float body=.1+2.05*f*f;',
       ' float L=mask*body*uGain+glow*(.2+.7*f)*.5;',
       ' float fil=sin((f*3.2+q.y*2.3+r.x*1.4)*6.2831853);',          // 비단 같은 빛의 결
       ' fil=pow(1.-abs(fil),5.)*(.35+.65*f);',
+      ' fil*=uFil;',                                               // 빛의 결 세기 (기본 1)
       ' L+=fil*(mask+glow*.6)*.15*uGain;',
       ' vec3 col=mix(BG,uC1,smoothstep(0.,.3,L));',
       ' col=mix(col,uC2,smoothstep(.2,.76,L));',
@@ -82,13 +86,13 @@
     var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     var loc = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    ['uRes', 'uT', 'uM', 'uMF', 'uC1', 'uC2', 'uC3', 'uCen', 'uSize', 'uBeam', 'uFill', 'uGain', 'uShift'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+    ['uRes', 'uT', 'uM', 'uMF', 'uC1', 'uC2', 'uC3', 'uCen', 'uSize', 'uBeam', 'uFill', 'uGain', 'uShift', 'uFil', 'uEdge'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
   }
   try { build(); } catch (e) { root.classList.add('no-gl'); return; }
 
   /* 장면값: c1 c2 c3(색 3개) cen(중심) size beam fill gain shift */
   function hex(h) { return [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255]; }
-  function S(c1, c2, c3, cx, cy, size, beam, fill, gain, shift) { return hex(c1).concat(hex(c2), hex(c3), [cx, cy, size, beam, fill, gain, shift]); }
+  function S(c1, c2, c3, cx, cy, size, beam, fill, gain, shift, fil, edge) { return hex(c1).concat(hex(c2), hex(c3), [cx, cy, size, beam, fill, gain, shift, fil === undefined ? 1 : fil, edge || 0]); }
   var portrait = function () { return window.innerWidth < window.innerHeight; };
   var SC = {
     hero:    S('#3a0907', '#b6261b', '#ff8a5c', 0, -0.04, 1.0, 0, 0, 1.0, 0),
@@ -106,13 +110,19 @@
     svc1: [9, 0.5, 10, 0.3, 11, 0.62], svc2: [9, -0.5, 10, 0.3, 11, 0.66], svc3: [9, 0.2, 10, 0.26, 11, 0.7],
     hero: [10, 0.02, 11, 1.0, 14, 1.15]
   };
+  /* 서브페이지는 자기 장면을 window.LIGHT_SCENES / LIGHT_PORTRAIT 로 넘긴다 (없으면 위 메인 장면 그대로) */
+  var FIRST = 'hero';
+  if (window.LIGHT_SCENES) {
+    SC = {}; SCP = window.LIGHT_PORTRAIT || {};
+    Object.keys(window.LIGHT_SCENES).forEach(function (k, i) { if (!i) FIRST = k; SC[k] = S.apply(null, window.LIGHT_SCENES[k]); });
+  }
   function sceneVals(name) {
-    var v = (SC[name] || SC.hero).slice();
+    var v = (SC[name] || SC[FIRST]).slice();
     if (portrait() && SCP[name]) { var o = SCP[name]; for (var i = 0; i < o.length; i += 2) v[o[i]] = o[i + 1]; }
     return v;
   }
 
-  var secs = [], N = 16;
+  var secs = [], N = 18;
   function measure() {
     var vh = window.innerHeight, sy = window.scrollY || window.pageYOffset;
     secs = [].map.call(document.querySelectorAll('[data-scene]'), function (el) {
@@ -121,7 +131,7 @@
       return { a: top + m, b: bot - m, v: sceneVals(el.getAttribute('data-scene')) };
     });
   }
-  var target = sceneVals('hero'), cur = target.slice();
+  var target = sceneVals(FIRST), cur = target.slice();
   function pickTarget() {
     if (!secs.length) return;
     var c = (window.scrollY || window.pageYOffset) + window.innerHeight * 0.5, i;
@@ -175,7 +185,7 @@
     gl.uniform2f(U.uRes, W, H); gl.uniform1f(U.uT, T); gl.uniform2f(U.uM, mx, my); gl.uniform1f(U.uMF, mf * (1 - cur[13] * 0.5));
     gl.uniform3f(U.uC1, cur[0], cur[1], cur[2]); gl.uniform3f(U.uC2, cur[3], cur[4], cur[5]); gl.uniform3f(U.uC3, cur[6], cur[7], cur[8]);
     gl.uniform2f(U.uCen, cur[9], cur[10]); gl.uniform1f(U.uSize, cur[11]); gl.uniform1f(U.uBeam, cur[12]);
-    gl.uniform1f(U.uFill, cur[13]); gl.uniform1f(U.uGain, cur[14]); gl.uniform1f(U.uShift, cur[15]);
+    gl.uniform1f(U.uFill, cur[13]); gl.uniform1f(U.uGain, cur[14]); gl.uniform1f(U.uShift, cur[15]); gl.uniform1f(U.uFil, cur[16]); gl.uniform1f(U.uEdge, cur[17]);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     if (!wrap.classList.contains('on')) wrap.classList.add('on');
 

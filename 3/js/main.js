@@ -13,6 +13,7 @@
       (function loop(t) { lenis.raf(t); requestAnimationFrame(loop); })(performance.now());
     } catch (e) { lenis = null; }
   }
+  window.__lenis = lenis;
 
   /* 메뉴 */
   var btn = document.getElementById('menuBtn'), mnav = document.getElementById('mnav');
